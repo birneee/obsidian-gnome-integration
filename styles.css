@@ -1,0 +1,59 @@
+/* Defaults for themes that don't support GNOME Integration themselves
+   (they set --gnome-integration: supported): the desktop's accent color, and
+   the window buttons like Obsidian's right-to-left layout. Obsidian reserves
+   126px for its three window buttons on Linux. */
+
+body.gnome-integration-defaults.gnome-accent {
+  --accent-h: var(--gnome-accent-h) !important;
+  --accent-s: var(--gnome-accent-s) !important;
+  --accent-l: var(--gnome-accent-l) !important;
+}
+
+body.gnome-integration-defaults.mod-linux:not(.is-fullscreen) {
+  --frame-right-space: calc(
+    126px / 3 * var(--gnome-window-button-count, 3) - var(--frame-ribbon-right)
+  );
+}
+
+/* buttons on the left: the left sidebar toggle (in the ribbon) moves behind
+   them, the header content after both */
+body.gnome-integration-defaults.mod-linux.gnome-window-buttons-left:not(
+    .is-fullscreen
+  ) {
+  --gnome-window-buttons-width: calc(
+    126px / 3 * var(--gnome-window-button-count, 3)
+  );
+  --frame-left-space: var(--gnome-window-buttons-width);
+  --frame-right-space: 0px;
+}
+
+body.gnome-integration-defaults.gnome-window-buttons-left
+  .titlebar-button-container.mod-right {
+  inset-inline-start: 0;
+  inset-inline-end: auto;
+}
+
+body.gnome-integration-defaults.gnome-window-buttons-left
+  .workspace-ribbon
+  .sidebar-toggle-button.mod-left {
+  inset-inline-start: var(--gnome-window-buttons-width);
+}
+
+/* the buttons in the order of the desktop's layout */
+body.gnome-integration-defaults .titlebar-button.mod-minimize {
+  order: var(--gnome-window-button-minimize-order);
+}
+body.gnome-integration-defaults .titlebar-button.mod-maximize {
+  order: var(--gnome-window-button-maximize-order);
+}
+body.gnome-integration-defaults .titlebar-button.mod-close {
+  order: var(--gnome-window-button-close-order);
+}
+
+body.gnome-integration-defaults.gnome-hide-minimize
+  .titlebar-button.mod-minimize,
+body.gnome-integration-defaults.gnome-hide-maximize
+  .titlebar-button.mod-maximize,
+body.gnome-integration-defaults.gnome-hide-close .titlebar-button.mod-close {
+  display: none;
+}

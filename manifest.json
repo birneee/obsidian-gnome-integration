@@ -1,0 +1,10 @@
+{
+  "id": "gnome-integration",
+  "name": "GNOME Integration",
+  "version": "1.0.0",
+  "minAppVersion": "1.13.0",
+  "description": "Gives themes the desktop's accent color and window button layout, as CSS variables and classes. Follows changes.",
+  "author": "birneee",
+  "authorUrl": "https://github.com/birneee",
+  "isDesktopOnly": true
+}
